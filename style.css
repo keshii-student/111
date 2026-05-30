@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 1020px;
+    margin: 0 auto;
+}
+
+header {
+    background-color: lightblue;
+    padding: 10px;
+    width: 100%;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.main-content {
+    background-color: lightgreen;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 40px 10px;
+}
+
+.sidebar {
+    background-color: purple;
+    grid-column: 2;
+    grid-row: 1;
+    color: white;
+    padding: 40px 10px;
+}
+
+.main1 {
+    background-color: orange;
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px 10px;
+}
+
+.main2 {
+    background-color: orange;
+    grid-column: 2;
+    grid-row: 2;
+    padding: 20px 10px;
+}
+
+footer {
+    background-color: darkblue;
+    color: white;
+    padding: 10px;
+    width: 100%;
+}
+
+@keyframes slideIn {
+        from {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+@media(max-width: 480px) {
+    body {
+        width: 100%;
+    }
+    .container {
+        display: block;
+        padding: 5px 0;
+    }
+
+    .main-content, .sidebar, .main1, .main2 {
+        width: 100%;
+        margin-bottom: 5px;
+        animation: slideIn 0.4s ease forwards;
+        opacity: 0;
+    }
+    .main-content {animation-delay: 0.1s;}
+    .sidebar {animation-delay: 0.2s;}
+    .main1 {animation-delay: 0.3s;}
+    .main2 {animation-delay: 0.4s;}
+}
